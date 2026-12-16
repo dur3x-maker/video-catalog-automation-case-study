@@ -6,7 +6,19 @@ Engineering case study of a private Python application that converts spoken clot
 
 ## Overview
 
-The application processes a video review, identifies product descriptions, extracts supported attributes, selects a representative photograph and generates JPEG cards. It has been deployed and exercised through a Telegram bot on a CPU-only Linux VPS.
+SecondHand Factory converts narrated second-hand video reviews into individual Studio White JPEG cards. In v0.2.0, a Telegram operator reviews generated cards, corrects the text or photograph when needed, and approves each card before final delivery.
+
+[Case study and production validation](CASE_STUDY.md) · [Changelog](CHANGELOG.md)
+
+| Workflow | v0.1 baseline | v0.2 Interactive Moderation |
+|---|---|---|
+| Product cards | Automatically generated and delivered | Presented in sequence with one-click approval, previous-card navigation and final delivery after all cards are approved |
+| Attributes | Automatically populated from the video review | Independent brand, size and measurement controls. Measurements support individual or bulk numerical edits while preserving labels and units. The renderer formats the size label automatically. |
+| Product photograph | Automatically selected frame | Keep the suggested frame, extract alternatives on demand with FFmpeg, or upload a replacement image |
+| State and chat | Persistent processing and delivery progress | Persistent, isolated moderation sessions, restart recovery, stale callback protection and cleanup of completed Telegram prompts and replies |
+| Output | Generated JPEG cards | Approved 1080 × 1440 Studio White JPEGs with 30 px timestamps and 36 px category and size text |
+
+The v0.1 column describes the documented automatic-generation baseline. The repository had no published v0.1 tag or GitHub Release.
 
 ## Problem
 
@@ -18,15 +30,21 @@ A sequential media-processing pipeline combines timestamped speech recognition, 
 
 ## Architecture
 
-![High-level architecture](assets/architecture.svg)
+~~~mermaid
+flowchart LR
+    A["Telegram video intake"] --> B["Persistent job and sequential worker"]
+    B --> C["Recognition and visual frame selection"]
+    C --> D["Structured fields and draft JPEGs"]
+    D --> E["Telegram review and approval"]
+    E --> F["Approved JPEG delivery"]
+    E <--> G["Persistent moderation state"]
+    E --> H["FFmpeg alternatives or uploaded photo"]
+    H --> E
+~~~
 
-1. A Telegram adapter accepts video and persists job state.
-2. A single worker runs media processing in an isolated subprocess.
-3. Audio is transcribed; timestamped text supplies product boundaries and attributes.
-4. A frozen visual encoder and a compact trained classifier select representative frames.
-5. Validation rejects unsupported or implausible fields; JPEG cards are rendered and delivered.
+Interactive moderation is a deterministic post-processing layer. It consumes the generated fields and selected frames, then re-renders individual cards when the operator changes them. The moderation and typography updates retain the existing recognition models, segmentation and frame-ranking algorithms. They require no retraining and add no LLM calls during manual moderation. Automatic recognition still runs before review.
 
-Heavy stages run sequentially to limit memory. Delivery progress is checkpointed, with recovery after restart; this is not an exactly-once delivery guarantee.
+Delivery progress is checkpointed. An interrupted final send can repeat the last document. The [original architecture illustration](assets/architecture.svg) documents the historical automatic-generation path.
 
 ## Tech Stack
 
@@ -90,9 +108,7 @@ This illustration uses an invented label, invented measurements and a vector gar
 
 ## Project Status
 
-**Deployed private application; public documentation-only case study.** Production capabilities include the Telegram workflow, speech processing, contextual segmentation, learned frame selection, attribute validation and JPEG rendering.
-
-Text-only and multimodal segmentation classifiers were researched but are not presented as deployed replacements. A small generative-language-model experiment was rejected and is not part of production. Global speech hints remain disabled by default. Further improvements require fresh independent reviews; no future work is claimed as implemented.
+The private application is deployed. Interactive moderation and the final Studio White typography are in production as of December 16, 2026. See the [case study](CASE_STUDY.md) for client feedback, verification and limitations.
 
 ### Contribution and AI-assisted development
 
@@ -100,4 +116,4 @@ The project was built using AI-assisted development. My documented contributions
 
 ### Publication boundaries
 
-Only this README and the two synthetic SVG illustrations are proposed for publication. Source code, datasets, model weights, prompts, internal rules, credentials, customer media and operational configuration are excluded. No rights to the private implementation or third-party data are granted by this documentation repository.
+This repository publishes documentation and synthetic illustrations. Source code, datasets, model weights, prompts, internal rules, credentials, customer media and operational configuration are excluded. No rights to the private implementation or third-party data are granted by this documentation repository.
