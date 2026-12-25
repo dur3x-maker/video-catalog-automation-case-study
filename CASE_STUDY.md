@@ -1,6 +1,6 @@
-# SecondHand Factory in production
+# ВидеоКаталог (VideoCatalog) in production
 
-SecondHand Factory is used by a second-hand retail business. Its Telegram channel had more than **4,200 subscribers** at the time of the reported feedback. That figure describes the retailer’s channel audience. The client initially reported that automation reduced card preparation from about **60 minutes to 5–7 minutes**. This is a client-reported estimate for their workflow.
+VideoCatalog is used by a second-hand retail business. Its Telegram channel had more than **4,200 subscribers** at the time of the reported feedback. That figure describes the retailer’s channel audience. The client initially reported that automation reduced card preparation from about **60 minutes to 5–7 minutes**. This is a client-reported estimate for their workflow.
 
 The client publicly announced automatically generated cards in its channel and successfully tested interactive moderation on a real review video. Feedback highlighted alternative frame selection, the visual layout and timestamps. The team used subsequent feedback to refine numerical editing, remove completed prompts and replies from the review chat, and improve Studio White typography. One footwear review was processed successfully without category-specific training. That observation covers a single review.
 
