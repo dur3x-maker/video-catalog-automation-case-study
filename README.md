@@ -1,4 +1,4 @@
-# Video-to-Catalog Automation
+# ВидеоКаталог (VideoCatalog)
 
 Engineering case study of a private Python application that converts spoken clothing reviews into product-card images delivered through Telegram.
 
@@ -6,7 +6,7 @@ Engineering case study of a private Python application that converts spoken clot
 
 ## Overview
 
-SecondHand Factory converts narrated second-hand video reviews into individual Studio White JPEG cards. In v0.2.0, a Telegram operator reviews generated cards, corrects the text or photograph when needed, and approves each card before final delivery.
+VideoCatalog converts narrated product videos into individual Studio White JPEG cards. In v0.2.0, a Telegram operator reviews generated cards, corrects the text or photograph when needed, and approves each card before final delivery.
 
 [Case study and production validation](CASE_STUDY.md) · [Changelog](CHANGELOG.md)
 
